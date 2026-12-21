@@ -9,7 +9,7 @@
   - **Action / Gap:** Audit non-weather funnel drivers (currently missing columns: `sessions`, `ctr`, `platform`, `app_version`, `cuisine`, `payment_method`) before adjusting regional budgets.
 
 ## Artifacts & Live App
-- **Live Dashboard:** [Streamlit Dashboard](https://tomato-ads-analytics-vl92c74ycdw6qbqg3cmuwn.streamlit.app/) *(Note: update to Public or specify if private)*
+- **Live Dashboard:** [Streamlit Dashboard](https://tomato-ads-analytics-vl92c74ycdw6qbqg3cmuwn.streamlit.app/)
 - **Data Dictionary:** [docs/data_dictionary.md](docs/data_dictionary.md)
 - **Ambiguity Log:** [docs/ambiguity_log.md](docs/ambiguity_log.md)
 - **Parallel Trends Chart:** ![Parallel Trends](docs/parallel_trends.png)
@@ -43,3 +43,11 @@ uvicorn src.api:app --reload --port 8000
 # Terminal 2: Streamlit dashboard
 streamlit run app\dashboard.py
 ```
+
+## Repository Structure (Key Files)
+- `src/build_db.py` — Builds `warehouse/tomato.duckdb` with city normalization (`CITY_MAP`) and data quality checks.
+- `src/incrementality.py` — Computes M3 DiD iROAS (**1.17x**, 95% CI: 0.66x–1.67x) vs. naive ROAS (**29.88x**) and exports `docs/parallel_trends.png`.
+- `src/week21_dip.py` — Computes M4 Chennai Week-21 decomposition (**-2.34%** / **-₹45,066.75**) and exports `docs/week21_bridge.png`.
+- `src/api.py` — FastAPI server exposing `/health` and read-only `POST /api/ask`.
+- `app/dashboard.py` — Streamlit UI for exploring M3, M4, and restaurant views.
+- `docs/` — `data_dictionary.md`, `ambiguity_log.md`, `parallel_trends.png`, and `week21_bridge.png`.
