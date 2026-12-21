@@ -21,9 +21,9 @@ The data is as exported from production. Check it before you trust it.
 <!-- 15Q_SUMMARY_START -->
 | Question | Topic | Status | Headline Output |
 | --- | --- | --- | --- |
-| Q01 | Totals (restaurants, campaigns, sessions, impressions, clicks, orders, gross/net GMV, spend) | OK | restaurants=1080, campaigns=411, sessions=4920, impressions=30821, clicks=804876, orders=811935, gross_gmv_inr=466038637 |
+| Q01 | Totals (restaurants, campaigns, sessions, impressions, clicks, orders, gross/net GMV, spend) | OK | restaurants=1080, campaigns=411, sessions=4520144, impressions=35090638, clicks=804876, orders=811935, gross_gmv_inr=466 |
 | Q02 | Active Boost restaurants (distinct restaurants with impressions or clicks) | OK | active_boost_restaurants=411 |
-| Q03 | Overall CTR (clicks / impressions) | OK | clicks=804876, impressions=30821, ctr_pct=2611.4532 |
+| Q03 | Overall CTR (clicks / impressions) | OK | clicks=804876, impressions=35090638, ctr_pct=2.2937 |
 | Q04 | Click-to-order share (orders / clicks) | OK | orders=811935, clicks=804876, click_to_order_pct=100.877 |
 | Q05 | Total ad spend (INR) | OK | total_spend_inr=7774394.02 |
 | Q06 | Naive ROAS (gross GMV / ad spend and net GMV / ad spend) | OK | naive_roas_gross=59.9453, naive_roas_net=57.9483 |

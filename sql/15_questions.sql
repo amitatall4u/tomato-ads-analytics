@@ -2,8 +2,8 @@
 SELECT
     (SELECT COUNT(*) FROM dim_restaurants) AS restaurants,
     (SELECT COUNT(*) FROM dim_campaigns) AS campaigns,
-    (SELECT COUNT(*) FROM fct_sessions) AS sessions,
-    (SELECT COUNT(*) FROM fct_impressions) AS impressions,
+    (SELECT COALESCE(SUM(sessions), 0) FROM fct_sessions) AS sessions,
+    (SELECT COALESCE(SUM(impressions), 0) FROM fct_impressions) AS impressions,
     (SELECT COUNT(*) FROM fct_clicks) AS clicks,
     (SELECT COUNT(*) FROM fct_orders) AS orders,
     (SELECT ROUND(COALESCE(SUM(gross_gmv_inr), 0), 2) FROM fct_orders) AS gross_gmv_inr,
@@ -26,9 +26,9 @@ FROM (
 -- Q03: Overall CTR (clicks / impressions)
 SELECT
     (SELECT COUNT(*) FROM fct_clicks) AS clicks,
-    (SELECT COUNT(*) FROM fct_impressions) AS impressions,
+    (SELECT COALESCE(SUM(impressions), 0) FROM fct_impressions) AS impressions,
     ROUND(
-        100.0 * (SELECT COUNT(*) FROM fct_clicks) / NULLIF((SELECT COUNT(*) FROM fct_impressions), 0),
+        100.0 * (SELECT COUNT(*) FROM fct_clicks) / NULLIF((SELECT SUM(impressions) FROM fct_impressions), 0),
         4
     ) AS ctr_pct;
 

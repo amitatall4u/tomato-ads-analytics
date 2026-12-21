@@ -4,7 +4,7 @@
 
 | restaurants | campaigns | sessions | impressions | clicks | orders | gross_gmv_inr | net_gmv_inr | total_spend_inr |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1080 | 411 | 4920 | 30821 | 804876 | 811935 | 466038637.0 | 450512913.0 | 7774394.02 |
+| 1080 | 411 | 4520144 | 35090638 | 804876 | 811935 | 466038637.0 | 450512913.0 | 7774394.02 |
 
 ## Q02: Active Boost restaurants (distinct restaurants with impressions or clicks)
 
@@ -16,7 +16,7 @@
 
 | clicks | impressions | ctr_pct |
 | --- | --- | --- |
-| 804876 | 30821 | 2611.4532 |
+| 804876 | 35090638 | 2.2937 |
 
 ## Q04: Click-to-order share (orders / clicks)
 
