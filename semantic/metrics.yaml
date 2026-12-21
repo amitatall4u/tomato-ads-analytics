@@ -1,0 +1,63 @@
+version: 1
+project: tomato-ads-analytics
+timezone: Asia/Kolkata
+
+defaults:
+  order_status_filter: delivered
+  attribution_window_days: 7
+  attribution_type: post_click
+  require_same_restaurant_id: true
+  division_by_zero_policy: null_if_zero
+
+metrics:
+  gmv_gross:
+    display_name: Gross GMV
+    grain: order_or_daily_restaurant
+    sql_expr: "SUM(CASE WHEN status = 'delivered' THEN items_value_inr ELSE 0 END)"
+    unit: INR
+    ambiguity_decision: >
+      Locked to delivered orders only (status = 'delivered'). Excludes cancelled,
+      refunded, or pending orders; does not subtract discount_inr.
+
+  gmv_net:
+    display_name: Net GMV
+    grain: order_or_daily_restaurant
+    sql_expr: "SUM(CASE WHEN status = 'delivered' THEN items_value_inr - COALESCE(discount_inr, 0) ELSE 0 END)"
+    unit: INR
+    ambiguity_decision: >
+      Delivered items_value_inr minus discount_inr. Tracked alongside gmv_gross
+      so promo/discount leakage is visible in M4 GMV decomposition.
+
+  ctr:
+    display_name: Click-Through Rate (CTR)
+    formula: clicks / NULLIF(impressions, 0)
+    unit: ratio
+    notes: >
+      Uses total impressions as denominator. Store and document viewable_impressions
+      separately in the data dictionary rather than blending into CTR.
+
+  cvr_7d_post_click:
+    display_name: Conversion Rate (7-Day Post-Click CVR)
+    formula: attributed_delivered_orders / NULLIF(clicks, 0)
+    attribution:
+      window_days: 7
+      touchpoint: click
+      same_restaurant_id: true
+      order_status: delivered
+    unit: ratio
+
+  naive_roas:
+    display_name: Naive ROAS
+    formula: attributed_delivered_gmv / NULLIF(SUM(cost_inr), 0)
+    unit: multiple
+    ambiguity_decision: >
+      Unadjusted last/window-attributed delivered GMV divided by ad spend.
+      Known to overstate lift due to selection bias; never treat as causal proof.
+
+  incremental_roas:
+    display_name: Incremental ROAS (iROAS)
+    formula: did_incremental_gmv / NULLIF(treated_cost_inr, 0)
+    unit: multiple
+    ambiguity_decision: >
+      Causal ROAS using DiD-estimated incremental GMV in the numerator and
+      treated Boost spend (cost_inr) in the denominator.
