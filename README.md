@@ -37,3 +37,8 @@ The data is as exported from production. Check it before you trust it.
 | Q14 | Distinct customer click-to-order overlap | OK | distinct_click_users=183969, distinct_order_users=186228, overlapping_users=158798, overlap_pct_of_click_users=86.32 |
 | Q15 | Quick sanity check — city-level net GMV & spend summary | OK | city=Jaipur, orders=96904, net_gmv_inr=56149534.0 |
 <!-- 15Q_SUMMARY_END -->
+
+## M4 — Week-21 Root Cause Note
+- **Lost INR & driver:** Chennai saw the sharpest W21 dip at **-₹45,066.75 (-2.34%)** vs. W17–W20 baseline (-₹36,614.53 orders effect, -₹8,452.22 AOV effect).
+- **Weather verdict:** **No** — weather does not explain the dip (avg `rain_mm` dropped from `0.44` to `0.00` in W21).
+- **Schema caveat:** `data\city_week_panel.csv` lacks `sessions`, `ctr`, `platform`, `app_version`, `cuisine`, and `payment_method`; decomposed GMV via `delivered_orders x AOV` proxy.
